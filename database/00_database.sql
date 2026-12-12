@@ -1,0 +1,4 @@
+USE master;
+GO
+IF DB_ID(N'ClassLedgerDB') IS NULL EXEC(N'CREATE DATABASE ClassLedgerDB');
+GO
