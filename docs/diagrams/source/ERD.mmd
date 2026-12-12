@@ -1,0 +1,125 @@
+---
+title: ClassLedger  ·  Relational model
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    primaryColor: "#ddefe2"
+    primaryTextColor: "#133c32"
+    primaryBorderColor: "#427762"
+    lineColor: "#477965"
+    tertiaryColor: "#f5faf6"
+    secondaryColor: "#e0edda"
+    edgeLabelBackground: "#ffffff"
+  er:
+    diagramPadding: 32
+    entityPadding: 12
+    useMaxWidth: false
+---
+erDiagram
+    %% Paired/triple group labels denote joint uniqueness, never single-column uniqueness.
+    %% See Planning-baseline.md section 2.8 for SQL lengths, precision and nullability.
+    Guardians ||..o{ Students : has
+    Students ||..o{ Enrollments : enrolls
+    Teachers ||..o{ Batches : teaches
+    Subjects ||..o{ Batches : "offered in"
+    Batches ||..o{ Enrollments : contains
+    Batches ||..o{ ClassSessions : holds
+    ClassSessions ||--o{ Attendance : records
+    Enrollments ||--o{ Attendance : receives
+    Enrollments ||..o{ FeeInvoices : "billed for"
+    FeeInvoices ||..o{ Payments : receives
+    Batches ||..o{ Exams : conducts
+    Enrollments ||--o{ Results : receives
+    Exams ||--o{ Results : produces
+
+    Guardians {
+        int GuardianID PK
+        nvarchar GuardianName
+        varchar Phone
+        nvarchar Email
+        nvarchar Address
+    }
+    Students {
+        int StudentID PK
+        int GuardianID FK
+        nvarchar StudentName
+        date DateOfBirth
+        varchar Phone
+        date AdmissionDate
+        varchar StudentStatus
+    }
+    Teachers {
+        int TeacherID PK
+        nvarchar TeacherName
+        varchar Phone
+        nvarchar Email
+        date JoiningDate
+        varchar TeacherStatus
+    }
+    Subjects {
+        int SubjectID PK
+        nvarchar SubjectName UK
+        nvarchar Description
+    }
+    Batches {
+        int BatchID PK
+        int SubjectID FK
+        int TeacherID FK
+        nvarchar BatchName
+        nvarchar AcademicLevel
+        decimal MonthlyFee
+        smallint Capacity
+        varchar BatchStatus
+    }
+    Enrollments {
+        int EnrollmentID PK
+        int StudentID FK "Unique pair A"
+        int BatchID FK "Unique pair A"
+        date EnrollmentDate
+        decimal AgreedMonthlyFee
+        varchar EnrollmentStatus
+        date EnrollmentEndDate "Inclusive, NULL if active"
+    }
+    ClassSessions {
+        int SessionID PK
+        int BatchID FK "Unique triple B"
+        date SessionDate "Unique triple B"
+        time StartTime "Unique triple B"
+        time EndTime
+        nvarchar Topic
+    }
+    Attendance {
+        int SessionID PK, FK
+        int EnrollmentID PK, FK
+        varchar AttendanceStatus
+        nvarchar Remarks
+    }
+    FeeInvoices {
+        int InvoiceID PK
+        int EnrollmentID FK "Unique pair C"
+        date BillingMonth "Unique pair C"
+        decimal AmountDue
+        date DueDate
+    }
+    Payments {
+        int PaymentID PK
+        int InvoiceID FK
+        decimal AmountPaid
+        date PaymentDate
+        varchar PaymentMethod
+        nvarchar TransactionReference
+    }
+    Exams {
+        int ExamID PK
+        int BatchID FK
+        nvarchar ExamName
+        date ExamDate
+        decimal TotalMarks
+    }
+    Results {
+        int ExamID PK, FK
+        int EnrollmentID PK, FK
+        decimal MarksObtained
+        nvarchar Remarks
+    }

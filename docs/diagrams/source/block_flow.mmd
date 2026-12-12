@@ -1,0 +1,10 @@
+flowchart TB
+    U["Administrator / Staff User"]
+    UI["Web UI<br/>Dashboard and navigation<br/>Students / Teachers / Batches<br/>Attendance / Fees / Exams / Reports"]
+    JS["Vanilla JavaScript<br/>Form handling / fetch() / render response data"]
+    API["Flask API Routes<br/>/api/students, /api/batches, etc."]
+    PY["Python Service / Validation<br/>Request checks / transaction orchestration"]
+    ODBC["Database Access (pyodbc)<br/>Parameterized SQL commands"]
+    SQL[("SQL Server: ClassLedgerDB<br/>Tables / relationships / constraints<br/>Views / triggers / transactions")]
+    U --> UI --> JS --> API --> PY --> ODBC --> SQL
+    SQL -. "JSON result returns through Flask; JavaScript updates the UI" .-> UI

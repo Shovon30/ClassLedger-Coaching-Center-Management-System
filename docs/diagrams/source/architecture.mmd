@@ -1,0 +1,23 @@
+flowchart TB
+    B["User's Browser<br/>HTML5 + CSS3 + Vanilla JavaScript"]
+    H["HTTP / JSON API<br/>fetch() request and response"]
+    subgraph APP["Python Application Server"]
+        F["Flask Application<br/>Routes / endpoint handlers"]
+        S["Application Logic<br/>Validation / business rules"]
+        D["Database Access<br/>pyodbc + parameterized T-SQL"]
+        F --> S --> D
+    end
+    subgraph DATA["Data Layer"]
+        DB[("Microsoft SQL Server<br/>ClassLedgerDB<br/>12 relational tables<br/>PK / FK / UNIQUE / CHECK<br/>Views / Triggers / Transactions")]
+    end
+    B --> H --> F
+    D <--> |"T-SQL request / result"| DB
+    subgraph DEV["Developer tools - not in runtime request path"]
+        V["VS Code + Git"]
+        M["SSMS"]
+        G["diagrams.net"]
+    end
+    DOCS["Project documentation and diagram sources"]
+    V -. source code .-> F
+    M -. database design and query testing .-> DB
+    G -. design artifacts .-> DOCS
