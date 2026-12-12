@@ -6,6 +6,8 @@ ClassLedger helps a small coaching center in Bangladesh manage students, class s
 
 This is a **DBMS semester project** built with **SQL Server, Flask, pyodbc and vanilla JavaScript**. It connects 12 laboratory experiments to a working application for a single local operator.
 
+Deployment link - https://classledger-five.vercel.app/
+
 [Tour](#try-the-demo) · [Install](#installation) · [Architecture](#system-architecture) · [ERD](#entity-relationship-diagram) · [SQL rules](#database-logic) · [API](#flask-api) · [UI](#using-the-dashboard) · [12 labs](#dbms-laboratory-guide) · [Tests](#verification-and-troubleshooting) · [Viva](#presentation-and-viva)
 
 [![ClassLedger dashboard showing the daily schedule, four summary cards, batch occupancy, syllabus progress and fee status](docs/Overview.png)](docs/Overview.png)
