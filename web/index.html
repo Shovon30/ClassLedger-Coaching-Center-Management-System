@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230D9488' d='M0 4l19 8v27L0 31z'/%3E%3Cpath fill='%232563EB' d='M40 4l-19 8v27l19-8z'/%3E%3C/svg%3E"
+    />
+    <title>ClassLedger | Dashboard</title>
+    <!-- Apply the preference before painting, including offline and private browsing. -->
+    <script>
+      let preferredTheme;
+      try {
+        preferredTheme = localStorage.getItem("classledger.theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        preferredTheme === "dark" ||
+        (!preferredTheme && matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark"
+          : "light";
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/glass.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to workspace</a>
+    <div class="shell">
+      <aside id="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <svg viewBox="0 0 44 40" aria-hidden="true">
+            <path
+              fill="#0D9488"
+              d="M1 9 19 15Q21 16 21 19V39L3 32Q1 31 1 29Z"
+            />
+            <path
+              fill="#2563EB"
+              d="M43 9 25 15Q23 16 23 19V39L41 32Q43 31 43 29Z"
+            />
+            <path fill="#14B8A6" d="M7 1 19 5Q21 6 21 8V13L7 8Z" />
+            <path fill="#3B82F6" d="M37 1 25 5Q23 6 23 8V13L37 8Z" /></svg
+          ><span class="nav-label">ClassLedger</span>
+          <button
+            class="icon-btn"
+            id="dismiss-nav"
+            aria-label="Close navigation"
+          >
+            <i class="icon i-x" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="nav-heading"><span class="nav-label">Workspace</span></div>
+        <nav id="nav" aria-label="Main navigation"></nav>
+        <div class="side-base">
+          <!-- download-source -->
+          <div class="foot">
+            <span class="db-symbol"
+              ><i class="icon i-database" aria-hidden="true"></i
+            ></span>
+            <div class="nav-label">
+              <strong id="mode">Center office</strong
+              ><small id="connection">Connecting…</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div id="scrim" aria-hidden="true"></div>
+      <div class="body-area" id="body-area">
+        <header class="topbar">
+          <button
+            id="toggle-nav"
+            aria-controls="sidebar"
+            class="icon-btn"
+            aria-label="Toggle navigation"
+          >
+            <i class="icon i-panel-left" aria-hidden="true"></i>
+          </button>
+          <div class="search-wrap">
+            <div class="global-search">
+              <i class="icon i-search" aria-hidden="true"></i>
+              <input
+                type="search"
+                aria-label="Search ClassLedger"
+                placeholder="Search students, batches, exams…"
+                id="global"
+                autocomplete="off"
+                aria-controls="matches"
+              />
+              <kbd id="shortcut">Ctrl K</kbd>
+            </div>
+            <div class="flyout" id="matches" aria-live="polite" hidden></div>
+          </div>
+          <div class="header-end">
+            <div class="pop">
+              <button
+                class="icon-btn"
+                id="notifications"
+                aria-label="Notifications"
+                aria-controls="inbox"
+                aria-expanded="false"
+                title="Notifications"
+              >
+                <i class="icon i-bell" aria-hidden="true"></i>
+              </button>
+              <section
+                id="inbox"
+                class="flyout"
+                aria-label="Notifications"
+                hidden
+              ></section>
+            </div>
+            <button id="theme" class="icon-btn" aria-label="Switch color theme">
+              <i aria-hidden="true" class="icon i-moon"></i
+              ><i aria-hidden="true" class="icon i-sun"></i>
+            </button>
+            <div class="pop profile-wrap">
+              <button
+                class="profile"
+                id="account"
+                aria-expanded="false"
+                aria-controls="profile-detail"
+                aria-label="AD Admin profile"
+              >
+                <span class="avatar" aria-hidden="true">AD</span>
+                <strong>Admin</strong>
+                <i aria-hidden="true" class="icon i-chevron-down"></i>
+              </button>
+              <section id="profile-detail" class="flyout" hidden>
+                <h2>Admin</h2>
+                <p>Coaching center office</p>
+                <p id="context"></p>
+                <button id="profile-theme" class="secondary">
+                  Change theme
+                </button>
+                <button
+                  id="glass-toggle"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  hidden
+                >
+                  Glass motion
+                  <span aria-hidden="true"></span>
+                </button>
+              </section>
+            </div>
+          </div>
+        </header>
+        <main id="content" tabindex="-1">
+          <header id="page-heading" hidden>
+            <div>
+              <h1 id="title"></h1>
+              <p id="subtitle"></p>
+            </div>
+            <div id="actions"></div>
+          </header>
+          <div id="message" role="status"></div>
+          <div
+            id="sections"
+            class="tabs"
+            role="group"
+            aria-label="Section views"
+            hidden
+          ></div>
+          <div id="workspace" aria-live="polite" aria-busy="true"></div>
+        </main>
+      </div>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialogtop">
+        <h2 id="dialog-title"></h2>
+        <button
+          id="close-dialog"
+          type="button"
+          class="icon-btn"
+          aria-label="Close dialog"
+        >
+          <i class="icon i-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <template id="dashboard">
+      <section class="hero" aria-labelledby="welcome">
+        <div class="greeting">
+          <div class="date">
+            <i class="icon i-calendar-days" aria-hidden="true"></i
+            ><time id="today"></time>
+          </div>
+          <h1 id="welcome">Welcome back, Admin!</h1>
+          <p id="schedule-count"></p>
+          <div class="quick-actions">
+            <button class="primary" id="add-student">
+              <i class="icon i-plus" aria-hidden="true"></i>Add Student
+            </button>
+            <button class="primary" id="mark">
+              <i class="icon i-clipboard-check" aria-hidden="true"></i>Mark
+              Attendance
+            </button>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <span class="orbit"></span><span class="orbit"></span>
+          <span class="spark"></span><span class="spark"></span
+          ><span class="spark"></span>
+          <img
+            src="/assets/assets/academy.webp"
+            alt=""
+            width="860"
+            height="573"
+          />
+        </div>
+      </section>
+      <section id="metrics" aria-label="Key figures"></section>
+      <section class="panel batch-panel" aria-labelledby="active-title">
+        <div class="panelhead">
+          <h2 id="active-title">Active Batches</h2>
+          <button class="textbtn" id="view-batches">
+            View all batches<i
+              class="icon i-arrow-right"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </div>
+        <table class="batch-table">
+          <thead>
+            <tr>
+              <th scope="col">Batch Name</th>
+              <th scope="col">Today’s Schedule</th>
+              <th scope="col">Students</th>
+              <th scope="col">Syllabus Progress</th>
+              <th scope="col" id="fee-period">Fee Status</th>
+              <th scope="col"><span class="sr-only">Details</span></th>
+            </tr>
+          </thead>
+          <tbody id="active-rows"></tbody>
+        </table>
+        <p class="empty" id="no-batches" hidden>No active batches.</p>
+      </section>
+      <div class="overviewgrid" id="details"></div>
+    </template>
+    <script src="/assets/dashboard.js"></script>
+    <script src="/assets/app.js"></script>
+    <script src="/assets/glass.js"></script>
+  </body>
+</html>
